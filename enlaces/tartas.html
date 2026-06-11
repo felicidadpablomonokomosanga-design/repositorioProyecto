@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>azucar y sonrisas</title>
+    <link rel="stylesheet" href="../css/navegacion.css">
+    <link rel="stylesheet" href="../css/tartas.css">
+</head>
+
+<body>
+    <header class="encabezado">
+        <nav class="navegacion">
+            <a href="../index.html" class="navegacion__logo">azucar & sonrisas</a>
+            <div class="navegacion__derecha">
+                <ul class="navegacion__lista">
+                    <li><a href="../index.html" class="navegacion__enlace">inicio</a></li>
+                    <li><a href="./tartas.html" class="navegacion__enlace">tartas</a></li>
+                    <li><a href="./productos.html" class="navegacion__enlace">nuestros productos</a></li>
+                    <li><a href="./nosotros.html" class="navegacion__enlace">quienes somos</a></li>
+                </ul>
+                <a href="./carrito.html" class="navegacion__carrito" aria-label="Ver carrito">
+                    <svg class="navegacion__carrito-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <span class="navegacion__carrito-cantidad navegacion__carrito-cantidad--oculto" id="contador-carrito">0</span>
+                </a>
+                <button class="navegacion__boton-menu" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button>
+            </div>
+        </nav>
+    </header>
+
+    <div class="intro">
+        <section class="comercio">
+            <div class="comercio_titulo">
+                <h2>Los dulces que te endulzan</h2>
+            </div>
+            <div class="comercio_descripcion">
+                <p>
+                    Aquí preparamos con amor todos nuestros pasteles para que el cliente siempre esté satisfecho y
+                    quiera regresar. Nuestros productos se elaboran con la mejor calidad de ingredientes, para que el
+                    cliente pueda saborearlos con delicia. Nuestra pasión por la repostería nos ha inspirado a hornear
+                    el mejor pan, crear pasteles únicos y servir el mejor café, pero sobre todo a reinventarnos e
+                    innovar todos los días. Cada uno de nuestros invitados nos inspira a llegar más lejos, brindándoles
+                    un servicio de gran calidad y el toque de sabor en sus mañanas, tardes, meriendas y celebraciones.
+                </p>
+            </div>
+        </section>
+
+        <section class="contenido" id="contenido"></section>
+    </div>
+
+    <script src="../js/nav.js"></script>
+    <script src="../js/carrito.js"></script>
+    <script src="../js/tartas.js"></script>
+</body>
+
+</html>

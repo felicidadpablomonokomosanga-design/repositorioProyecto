@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>azucar y sonrisas - acceso</title>
+    <link rel="stylesheet" href="./css/acceso.css">
+</head>
+
+<body>
+    <main class="acceso-pagina">
+        <div class="acceso-caja">
+            <a href="./index.html" class="acceso-caja__logo">azucar & sonrisas</a>
+            <h1 class="acceso-caja__titulo">Iniciar sesión</h1>
+            <p class="acceso-caja__info">Introduce tu nombre de usuario y tu clave para acceder</p>
+
+            <form id="formulario-acceso" class="formulario-acceso" novalidate>
+                <nav class="formulario-acceso__etiqueta" for="usuario">Nombre de usuario</nav>
+                <input class="formulario-acceso__campo" type="text" id="usuario" name="usuario" autocomplete="username">
+                <span class="formulario-acceso__error" id="error-usuario"></span>
+
+                <nav class="formulario-acceso__etiqueta" for="clave">Clave</nav>
+                <input class="formulario-acceso__campo" type="password" id="clave" name="clave" autocomplete="current-password">
+                <span class="formulario-acceso__error" id="error-clave"></span>
+
+                <p class="formulario-acceso__mensaje" id="mensaje-acceso"></p>
+
+                <button type="submit" class="formulario-acceso__boton">Entrar</button>
+            </form>
+
+            <a href="./index.html" class="acceso-caja__volver">Volver al inicio</a>
+        </div>
+    </main>
+
+    <script src="./js/acceso.js"></script>
+</body>
+
+</html>

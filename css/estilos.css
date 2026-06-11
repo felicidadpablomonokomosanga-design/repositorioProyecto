@@ -1,0 +1,506 @@
+/* VARIABLES Y RESET */
+:root {
+  --color-rosa-claro: #f9e8e8;
+  --color-rosa-medio: #f2c4c4;
+  --color-rosa-principal: #e8a0a0;
+  --color-rosa-fuerte: #f7adb9;
+  --color-vino: #9b2d4f;
+  --color-vino-oscuro: #7a1e3c;
+  --color-crema: #fdf5ee;
+  --color-crema-medio: #f5e6d0;
+  --color-dorado: #b8860b;
+  --color-dorado-claro: #d4a843;
+  --color-gris-fondo: #f0ebe8;
+  --color-gris-tarjeta: #ede8e5;
+  --color-texto-oscuro: #2a1a1a;
+  --color-texto-medio: #5a3a3a;
+  --color-texto-suave: #8a6060;
+  --color-blanco: #ffffff;
+
+  --fuente-titulo: Georgia, 'Times New Roman', serif;
+  --fuente-serif: Georgia, serif;
+  --fuente-cuerpo: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+  --radio-boton: 4px;
+  --sombra-suave: 0 4px 20px rgba(155, 45, 79, 0.12);
+  --sombra-media: 0 8px 32px rgba(155, 45, 79, 0.18);
+  --transicion: all 0.3s ease;
+}
+
+*{
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--fuente-cuerpo);
+  background-color: var(--color-crema);
+  color: var(--color-texto-oscuro);
+  line-height: 1.6;
+  overflow-x: hidden;
+  padding-top: 56px;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+/*botones*/
+.boton {
+  display: inline-block;
+  padding: 10px 24px;
+  font-family: var(--fuente-cuerpo);
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: var(--radio-boton);
+  cursor: pointer;
+  transition: var(--transicion);
+}
+.boton--secundario {
+  background-color: var(--color-rosa-fuerte);
+  color: var(--color-blanco);
+  border: none;
+  font-size: 0.78rem;
+  padding: 8px 20px;
+}
+.boton--secundario:hover {
+  background-color: var(--color-vino);
+  transform: translateY(-2px);
+}
+
+.boton--vino {
+  background-color: var(--color-vino);
+  color: var(--color-blanco);
+  border: none;
+  padding: 10px 22px;
+}
+.boton--vino:hover {
+  background-color: var(--color-vino-oscuro);
+  transform: translateY(-2px);
+}
+
+.boton--blanco-redondeado {
+  background-color: var(--color-blanco);
+  color: var(--color-texto-oscuro);
+  border: none;
+  border-radius: 30px;
+  padding: 10px 28px;
+  box-shadow: var(--sombra-suave);
+}
+.boton--blanco-redondeado:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--sombra-media);
+}
+
+.boton--blanco-outline {
+  background-color: transparent;
+  color: var(--color-blanco);
+  border: 1.5px solid var(--color-blanco);
+  padding: 9px 22px;
+}
+.boton--blanco-outline:hover {
+  background-color: rgba(255,255,255,0.15);
+  transform: translateY(-2px);
+}
+
+/* SECCIÓN DEL HERO */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  background-image: url(../imagenes/dos.jpg);
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 24px;
+  overflow: hidden;
+}
+
+.hero__decoracion-superior {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+}
+
+.hero__contenido {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 40px 20px 0;
+  animation: aparecerArriba 1s ease forwards;
+}
+
+@keyframes aparecerArriba {
+  from { opacity: 0; transform: translateY(-30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero__insignia {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+.hero__emblema {
+  width: 64px;
+  height: 64px;
+  animation: girarLento 20s linear infinite;
+}
+@keyframes girarLento {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.hero__titulo {
+  font-family: var(--fuente-titulo);
+  font-size: clamp(3.0rem, 8vw, 6rem);
+  font-style: italic;
+  color: var(--color-texto-oscuro);
+  line-height: 1.1;
+  margin-bottom: 8px;
+}
+
+.hero__subtitulo {
+  font-family: var(--fuente-serif);
+  font-size: clamp(0.75rem, 2vw, 1rem);
+  font-weight: 400;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--color-texto-medio);
+  margin-bottom: 28px;
+}
+
+/*DECORACIONES VISUALES DE PRODUCTOS EN LA SECCION DEL HERO */
+.hero__productos {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  height: 320px;
+  margin-top: 20px;
+  z-index: 1;
+}
+/* SECCIÓN PRINCIPAL – PRODUCTOS */
+.seccion-principal {
+  background-color: var(--color-crema);
+  padding: 80px 32px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.seccion-principal__titulo {
+  font-family: var(--fuente-serif);
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 700;
+  text-align: center;
+  color: var(--color-texto-oscuro);
+  margin-bottom: 48px;
+  position: relative;
+}
+.seccion-principal__titulo::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-rosa-fuerte), var(--color-dorado));
+  margin: 12px auto 0;
+  border-radius: 2px;
+}
+
+.cuadricula-productos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.tarjeta-producto {
+  background-color: var(--color-gris-tarjeta);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: var(--transicion);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 28px;
+}
+.tarjeta-producto:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--sombra-media);
+}
+
+.tarjeta-producto__imagen {
+  width: 100%;
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.tarjeta-producto__imagen--torta-personalizada { 
+  background-image: url(../imagenes/bollos.jpg);
+  background-size: cover;
+  background-position: center;
+ }
+.tarjeta-producto__imagen--macarons{ 
+  background-image: url(../imagenes/mini.jpg);
+  background-size: cover;
+  background-position: center;
+ }
+.tarjeta-producto__imagen--cupcakes{ 
+  background-image: url(../imagenes/leches.jpg);
+  background-size: cover;
+  background-position: center;
+ }
+.tarjeta-producto__imagen--pastel-chocolate {
+  background-image: url('../imagenes/tartas_inicio/Pastel%20de%20chocolate.jpg');
+  background-size: cover;
+  background-position: center;
+}
+.tarjeta-producto__imagen--pastel-fresas {
+  background-image: url('../imagenes/tartas_inicio/Pastel%20decorado%20con%20fresas.jpg');
+  background-size: cover;
+  background-position: center;
+}
+.tarjeta-producto__imagen--mousse-cookies {
+  background-image: url('../imagenes/tartas_inicio/Cookies%20and%20Cream%20Mousse%20Cake%20Topping.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+/* LAS ILUSTRACIONES DE LAS TARJETAS */
+
+.tarjeta-producto__nombre {
+  font-family: var(--fuente-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-texto-oscuro);
+  margin: 20px 20px 10px;
+  text-align: center;
+}
+
+.tarjeta-producto__descripcion {
+  font-family: var(--fuente-cuerpo);
+  font-size: 0.85rem;
+  font-weight: 300;
+  color: var(--color-texto-suave);
+  text-align: center;
+  line-height: 1.6;
+  margin: 0 20px 20px;
+  flex-grow: 1;
+}
+
+/* SECCIÓN COLECCIÓN FESTIVA */
+.coleccion-festiva {
+  background-color: var(--color-rosa-claro);
+  padding: 64px 32px;
+}
+
+.cuadricula-coleccion {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.tarjeta-coleccion {
+  border-radius: 8px;
+  padding: 36px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 12px;
+  min-height: 260px;
+  position: relative;
+  overflow: hidden;
+  transition: var(--transicion);
+}
+.tarjeta-coleccion:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--sombra-media);
+}
+
+.tarjeta-coleccion--oscura {
+  background-color: #f5f0ea;
+}
+.tarjeta-coleccion--central {
+  background: linear-gradient(145deg, #f5e8e8 0%, #f0d8d8 100%);
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 28px;
+}
+.tarjeta-coleccion--rosada {
+  background-color: var(--color-vino);
+  color: var(--color-blanco);
+}
+
+.tarjeta-coleccion__etiqueta {
+  font-family: var(--fuente-titulo);
+  font-size: 2.5rem;
+  color: var(--color-texto-oscuro);
+  line-height: 1;
+}
+
+.tarjeta-coleccion__descuento {
+  font-family: var(--fuente-serif);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--color-texto-oscuro);
+}
+
+.tarjeta-coleccion__titulo-script {
+  font-family: var(--fuente-titulo);
+  font-size: 2rem;
+  color: var(--color-blanco);
+  font-weight: 400;
+}
+
+.tarjeta-coleccion__descripcion-small {
+  font-family: var(--fuente-cuerpo);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  color: rgba(255,255,255,0.8);
+}
+
+.tarjeta-coleccion__oferta {
+  font-family: var(--fuente-serif);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--color-blanco);
+}
+
+
+/* PIE DE PÁGINA */
+.pie-pagina {
+  background-color: var(--color-crema);
+  border-top: 1px solid var(--color-rosa-medio);
+  padding: 48px 32px;
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  gap: 40px;
+  align-items: start;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.pie-pagina__texto {
+  font-family: var(--fuente-cuerpo);
+  font-size: 0.88rem;
+  color: var(--color-texto-suave);
+  margin-bottom: 8px;
+  font-weight: 300;
+}
+
+.pie-pagina__lista-valores {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.pie-pagina__valor {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--fuente-cuerpo);
+  font-size: 0.85rem;
+  color: var(--color-texto-medio);
+}
+
+.pie-pagina__titulo-redes {
+  font-family: var(--fuente-titulo);
+  font-size: 1.8rem;
+  color: var(--color-texto-oscuro);
+  margin-bottom: 16px;
+  font-weight: 400;
+}
+
+.redes-sociales {
+  display: flex;
+  gap: 12px;
+}
+
+.redes-sociales__enlace {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  font-weight: 700;
+  transition: var(--transicion);
+  color: var(--color-blanco);
+}
+.redes-sociales__enlace--facebook  {
+  background-color: #3b5998;
+  border: 2px solid #3b5998;
+}
+.redes-sociales__enlace--whatsapp  {
+  background-color: #ffffff;
+  border: 2px solid #25D366;
+}
+
+.redes-sociales__enlace--instagram { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
+
+.redes-sociales__icono {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+.redes-sociales__enlace:hover {
+  transform: translateY(-3px) scale(1.1);
+  box-shadow: var(--sombra-suave);
+}
+
+/* EL DISEÑO RESPONSIVO */
+@media (max-width: 900px) {
+  .cuadricula-productos,
+  .cuadricula-coleccion {
+    grid-template-columns: 1fr;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+  .pie-pagina {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .redes-sociales {
+    justify-content: center;
+  }
+  .hero__productos {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero {
+    padding-top: 70px;
+  }
+  .hero__titulo {
+    font-size: 3rem;
+  }
+  .coleccion-festiva {
+    padding: 48px 20px;
+  }
+  .seccion-principal {
+    padding: 60px 20px;
+  }
+}

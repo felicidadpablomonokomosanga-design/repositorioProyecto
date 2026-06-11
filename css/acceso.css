@@ -1,0 +1,139 @@
+:root {
+  --color-rosa-medio: #f2c4c4;
+  --color-rosa-fuerte: #f7adb9;
+  --color-vino: #9b2d4f;
+  --color-vino-oscuro: #7a1e3c;
+  --color-crema: #fdf5ee;
+  --color-texto-oscuro: #2a1a1a;
+  --color-texto-medio: #5a3a3a;
+  --fuente-titulo: Georgia, 'Times New Roman', serif;
+  --fuente-cuerpo: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+*{
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--fuente-cuerpo);
+  background-color: var(--color-crema);
+  color: var(--color-texto-oscuro);
+  min-height: 100vh;
+}
+
+.acceso-pagina {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: linear-gradient(160deg, var(--color-rosa-fuerte) 0%, var(--color-crema) 45%);
+}
+
+.acceso-caja {
+  width: 100%;
+  max-width: 420px;
+  background-color: #ffffff;
+  border: 2px solid var(--color-rosa-medio);
+  border-radius: 16px;
+  padding: 36px 28px;
+  box-shadow: 0 12px 40px rgba(122, 30, 60, 0.15);
+}
+
+.acceso-caja__logo {
+  display: block;
+  text-align: center;
+  font-family: var(--fuente-titulo);
+  font-size: 1.25rem;
+  color: var(--color-texto-oscuro);
+  text-decoration: none;
+  margin-bottom: 20px;
+}
+
+.acceso-caja__titulo {
+  font-family: var(--fuente-titulo);
+  font-size: 1.75rem;
+  color: var(--color-vino);
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.acceso-caja__info {
+  text-align: center;
+  color: var(--color-texto-medio);
+  font-size: 0.9rem;
+  margin-bottom: 28px;
+}
+
+.formulario-acceso__etiqueta {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+  color: var(--color-texto-medio);
+}
+
+.formulario-acceso__campo {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--color-rosa-medio);
+  border-radius: 8px;
+  font-family: var(--fuente-cuerpo);
+  font-size: 1rem;
+  margin-bottom: 4px;
+}
+
+.formulario-acceso__campo--error {
+  border-color: #c0392b;
+}
+
+.formulario-acceso__error {
+  display: block;
+  min-height: 20px;
+  margin-bottom: 12px;
+  font-size: 0.8rem;
+  color: #c0392b;
+}
+
+.formulario-acceso__mensaje {
+  min-height: 22px;
+  margin-bottom: 12px;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #c0392b;
+}
+
+.formulario-acceso__mensaje--exito {
+  color: #1e7e34;
+}
+
+.formulario-acceso__boton {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 24px;
+  background-color: var(--color-vino-oscuro);
+  color: #ffffff;
+  font-family: var(--fuente-cuerpo);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.formulario-acceso__boton:hover {
+  background-color: var(--color-vino);
+}
+
+.acceso-caja__volver {
+  display: block;
+  text-align: center;
+  margin-top: 20px;
+  font-size: 0.9rem;
+  color: var(--color-vino);
+  text-decoration: none;
+}
+
+.acceso-caja__volver:hover {
+  text-decoration: underline;
+}
