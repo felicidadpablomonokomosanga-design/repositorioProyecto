@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>azucar y sonrisas</title>
+  <link rel="stylesheet" href="./css/navegacion.css">
+  <link rel="stylesheet" href="./css/estilos.css">
+</head>
+
+<body>
+
+  <!--  NAVEGACIÓN  -->
+  <header class="encabezado">
+    <nav class="navegacion">
+      <a href="./index.html" class="navegacion__logo">azucar & sonrisas</a>
+      <div class="navegacion__derecha">
+        <ul class="navegacion__lista">
+          <li><a href="./index.html" class="navegacion__enlace">inicio</a></li>
+          <li><a href="./enlaces/tartas.html" class="navegacion__enlace">tartas</a></li>
+          <li><a href="./enlaces/productos.html" class="navegacion__enlace">nuestros productos</a></li>
+          <li><a href="./enlaces/nosotros.html" class="navegacion__enlace">quienes somos</a></li>
+        </ul>
+        <a href="./enlaces/carrito.html" class="navegacion__carrito" aria-label="Ver carrito">
+          <svg class="navegacion__carrito-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="navegacion__carrito-cantidad navegacion__carrito-cantidad--oculto" id="contador-carrito">0</span>
+        </a>
+        <button class="navegacion__boton-menu" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <!--  SECCION DEL HERO  -->
+  <section class="hero">
+    <div class="hero__decoracion-superior"></div>
+    <div class="hero__contenido">
+      <div class="hero__insignia"></div>
+      <h1 class="hero__titulo"><em>Regálate un dulce momento</em></h1>
+      <p class="hero__subtitulo">Visítanos y llévate una alegría</p>
+    </div>
+  </section>
+
+  <!--  SECCIÓN PRINCIPAL  -->
+  <section class="seccion-principal">
+    <h2 class="seccion-principal__titulo">Nuestras especialidades</h2>
+    <div class="cuadricula-productos">
+
+      <article class="tarjeta-producto">
+        <div class="tarjeta-producto__imagen tarjeta-producto__imagen--torta-personalizada"></div>
+        <h3 class="tarjeta-producto__nombre">Bollos de crema</h3>
+        <p class="tarjeta-producto__descripcion">Bollos artesanales rellenos de crema pastelera, horneados cada día con
+          ingredientes frescos y el toque dulce que mereces.</p>
+        <a href="./enlaces/carrito.html" class="boton boton--secundario">Hacer pedido</a>
+      </article>
+
+      <article class="tarjeta-producto">
+        <div class="tarjeta-producto__imagen tarjeta-producto__imagen--macarons"></div>
+        <h3 class="tarjeta-producto__nombre">Pastelitos</h3>
+        <p class="tarjeta-producto__descripcion">Pequeños pasteles decorados con esmero, ideales para meriendas,
+          celebraciones o para darte un capricho en cualquier momento.</p>
+        <a href="./enlaces/carrito.html" class="boton boton--secundario">Hacer pedido</a>
+      </article>
+
+      <article class="tarjeta-producto">
+        <div class="tarjeta-producto__imagen tarjeta-producto__imagen--cupcakes"></div>
+        <h3 class="tarjeta-producto__nombre">Tarta de leche</h3>
+        <p class="tarjeta-producto__descripcion">Suave tarta de leche con textura cremosa y sabor delicado, perfecta
+          para compartir en familia o en una ocasión especial.</p>
+        <a href="./enlaces/carrito.html" class="boton boton--secundario">Hacer pedido</a>
+      </article>
+
+      <article class="tarjeta-producto">
+        <div class="tarjeta-producto__imagen tarjeta-producto__imagen--pastel-chocolate"></div>
+        <h3 class="tarjeta-producto__nombre">Pastel de chocolate</h3>
+        <p class="tarjeta-producto__descripcion">Intenso pastel de chocolate elaborado con cacao de calidad, ideal para
+          los amantes del sabor profundo y la repostería clásica.</p>
+        <a href="./enlaces/carrito.html" class="boton boton--secundario">Hacer pedido</a>
+      </article>
+
+      <article class="tarjeta-producto">
+        <div class="tarjeta-producto__imagen tarjeta-producto__imagen--pastel-fresas"></div>
+        <h3 class="tarjeta-producto__nombre">Pastel con fresas</h3>
+        <p class="tarjeta-producto__descripcion">Pastel decorado con fresas frescas y crema suave, una combinación
+          elegante y deliciosa para cualquier celebración.</p>
+        <a href="./enlaces/carrito.html" class="boton boton--secundario">Hacer pedido</a>
+      </article>
+
+      <article class="tarjeta-producto">
+        <div class="tarjeta-producto__imagen tarjeta-producto__imagen--mousse-cookies"></div>
+        <h3 class="tarjeta-producto__nombre">Mousse de cookies</h3>
+        <p class="tarjeta-producto__descripcion">Capas de mousse cremoso con trozos de galleta, un postre irresistible
+          con textura ligera y sabor que conquista a todos.</p>
+        <a href="./enlaces/carrito.html" class="boton boton--secundario">Hacer pedido</a>
+      </article>
+
+    </div>
+  </section>
+
+  <!--  COLECCIÓN FESTIVA  -->
+  <section class="coleccion-festiva">
+    <div class="cuadricula-coleccion">
+
+      <div class="tarjeta-coleccion tarjeta-coleccion--oscura">
+        <span class="tarjeta-coleccion__etiqueta">Fiestas</span>
+        <p class="tarjeta-coleccion__descuento">– 20% de descuento</p>
+        <a href="./enlaces/carrito.html" class="boton boton--vino">Hacer pedido</a>
+      </div>
+
+      <div class="tarjeta-coleccion tarjeta-coleccion--rosada">
+        <h3 class="tarjeta-coleccion__titulo-script">Colección festiva</h3>
+        <p class="tarjeta-coleccion__descripcion-small">Una temporada de dulces sorpresas</p>
+        <p class="tarjeta-coleccion__oferta">¡30% de descuento!</p>
+        <a href="./enlaces/carrito.html" class="boton boton--blanco-outline">Pedir ahora</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!--  PIE DE PÁGINA  -->
+  <footer class="pie-pagina">
+    <div class="pie-pagina__columna pie-pagina__columna--productos">
+    </div>
+    <div class="pie-pagina__columna pie-pagina__columna--info">
+      <p class="pie-pagina__texto">Selección artesanal de productos horneados con amor.</p>
+      <p class="pie-pagina__texto">Calidad superior en cada creación.</p>
+      <ul class="pie-pagina__lista-valores">
+        <li class="pie-pagina__valor">
+          <span class="pie-pagina__icono"></span>
+          <span>Gran Pasión</span>
+        </li>
+        <li class="pie-pagina__valor">
+          <span class="pie-pagina__icono"></span>
+          <span>Celebraciones Dulces</span>
+        </li>
+        <li class="pie-pagina__valor">
+          <span class="pie-pagina__icono"></span>
+          <span>Arte Culinario</span>
+        </li>
+      </ul>
+    </div>
+    <div class="pie-pagina__columna pie-pagina__columna--redes">
+      <h4 class="pie-pagina__titulo-redes">Síguenos en las redes</h4>
+      <div class="redes-sociales">
+        <a href="https://www.facebook.com/aliciamnkmsng" class="redes-sociales__enlace redes-sociales__enlace--facebook" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+          <img src="./imagenes/facebook.svg" alt="Facebook" class="redes-sociales__icono">
+        </a>
+        <a href="https://wa.me/240222516547" class="redes-sociales__enlace redes-sociales__enlace--whatsapp" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+          <img src="./imagenes/whatsapp.svg" alt="WhatsApp" class="redes-sociales__icono">
+        </a>
+        <a href="https://www.instagram.com/aliciamnkmsng" class="redes-sociales__enlace redes-sociales__enlace--instagram" target="_blank" rel="noopener noreferrer" aria-label="Instagram">📷</a>
+      </div>
+    </div>
+  </footer> 
+
+  <script src="./js/nav.js"></script>
+  <script src="./js/carrito.js"></script>
+</body>
+
+</html>
