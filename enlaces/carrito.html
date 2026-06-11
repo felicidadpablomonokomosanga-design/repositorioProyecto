@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>azucar y sonrisas - carrito</title>
+    <link rel="stylesheet" href="../css/navegacion.css">
+    <link rel="stylesheet" href="../css/carrito.css">
+</head>
+
+<body>
+    <header class="encabezado">
+        <nav class="navegacion">
+            <a href="../index.html" class="navegacion__logo">azucar & sonrisas</a>
+            <div class="navegacion__derecha">
+                <ul class="navegacion__lista">
+                    <li><a href="../index.html" class="navegacion__enlace">inicio</a></li>
+                    <li><a href="./tartas.html" class="navegacion__enlace">tartas</a></li>
+                    <li><a href="./productos.html" class="navegacion__enlace">nuestros productos</a></li>
+                    <li><a href="./nosotros.html" class="navegacion__enlace">quienes somos</a></li>
+                </ul>
+                <a href="./carrito.html" class="navegacion__carrito" aria-label="Ver carrito">
+                    <svg class="navegacion__carrito-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <span class="navegacion__carrito-cantidad navegacion__carrito-cantidad--oculto" id="contador-carrito">0</span>
+                </a>
+                <button class="navegacion__boton-menu" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="carrito-pagina">
+        <h1 class="carrito-pagina__titulo">Tu carrito</h1>
+        <p class="carrito-pagina__info">Todo lo que añades aparece aquí al instante</p>
+
+        <div id="lista-carrito" class="carrito-lista"></div>
+
+        <p id="carrito-vacio" class="carrito-vacio">
+            Todavía no has añadido ningún producto. Visita tartas o nuestros productos para empezar.
+        </p>
+
+        <div id="carrito-total" class="carrito-total carrito-total--oculto">
+            <p class="carrito-total__etiqueta">Total a pagar</p>
+            <p class="carrito-total__cantidad" id="total-pagar">0 XAF</p>
+            <p class="carrito-total__aviso" id="total-aviso"></p>
+        </div>
+
+        <div class="carrito-acciones">
+            <a href="./productos.html" class="carrito-boton carrito-boton--secundario">Seguir comprando</a>
+            <button type="button" id="realizar-pedido" class="carrito-boton carrito-boton--pedido" disabled>Realizar pedido</button>
+            <button type="button" id="vaciar-carrito" class="carrito-boton carrito-boton--vaciar">Vaciar carrito</button>
+        </div>
+    </main>
+
+    <div id="modal-pedido" class="modal-pedido modal-pedido--oculto" aria-hidden="true">
+        <div class="modal-pedido__fondo" id="modal-pedido-fondo"></div>
+        <div class="modal-pedido__contenido" role="dialog" aria-labelledby="modal-pedido-titulo">
+            <button type="button" class="modal-pedido__cerrar" id="cerrar-modal" aria-label="Cerrar formulario">×</button>
+            <h2 class="modal-pedido__titulo" id="modal-pedido-titulo">Realizar pedido</h2>
+
+            <form id="formulario-pedido" class="formulario-pedido" novalidate>
+                <section class="formulario-pedido__grupo">
+                    <nav class="formulario-pedido__leyenda">Datos personales</nav>
+
+                    <div class="formulario-pedido__etiqueta" for="nombre-completo">Nombre completo</div>
+                    <input class="formulario-pedido__campo" type="text" id="nombre-completo" name="nombre" autocomplete="name">
+                    <span class="formulario-pedido__error" id="error-nombre"></span>
+
+                    <div class="formulario-pedido__etiqueta" for="correo">Correo electrónico</div>
+                    <input class="formulario-pedido__campo" type="email" id="correo" name="correo" autocomplete="email">
+                    <span class="formulario-pedido__error" id="error-correo"></span>
+
+                    <div class="formulario-pedido__etiqueta" for="telefono">Número de teléfono</div>
+                    <input class="formulario-pedido__campo" type="tel" id="telefono" name="telefono" autocomplete="tel">
+                    <span class="formulario-pedido__error" id="error-telefono"></span>
+                </section>
+
+                <section class="formulario-pedido__grupo" id="grupo-direccion">
+                    <nav class="formulario-pedido__leyenda">Dirección de entrega</nav>
+
+                    <div class="formulario-pedido__etiqueta" for="direccion">Dirección</div>
+                    <input class="formulario-pedido__campo" type="text" id="direccion" name="direccion" autocomplete="street-address">
+                    <span class="formulario-pedido__error" id="error-direccion"></span>
+
+                    <div class="formulario-pedido__etiqueta" for="ciudad">Ciudad</div>
+                    <input class="formulario-pedido__campo" type="text" id="ciudad" name="ciudad" autocomplete="address-level2">
+                    <span class="formulario-pedido__error" id="error-ciudad"></span>
+
+                    <div class="formulario-pedido__etiqueta" for="referencia">Referencia de ubicación</div>
+                    <input class="formulario-pedido__campo" type="text" id="referencia" name="referencia">
+                    <span class="formulario-pedido__error" id="error-referencia"></span>
+                </section>
+
+                <section class="formulario-pedido__grupo">
+                    <nav class="formulario-pedido__leyenda">Método de entrega</nav>
+                    <nav class="formulario-pedido__opcion">
+                        <input type="radio" name="entrega" value="domicilio" id="entrega-domicilio">
+                        Entrega a domicilio
+                    </nav>
+                    <nav class="formulario-pedido__opcion">
+                        <input type="radio" name="entrega" value="tienda" id="entrega-tienda">
+                        Recogida en tienda
+                    </nav>
+                    <span class="formulario-pedido__error" id="error-entrega"></span>
+                </section>
+
+                <section class="formulario-pedido__grupo">
+                    <nav class="formulario-pedido__leyenda">Método de pago</nav>
+                    <div class="formulario-pedido__opcion">
+                        <input type="radio" name="pago" value="efectivo" id="pago-efectivo">
+                        Pago contra entrega (efectivo)
+                    </div>
+                    <div class="formulario-pedido__opcion">
+                        <input type="radio" name="pago" value="tienda" id="pago-tienda">
+                        Pago en tienda física
+                    </div>
+                    <span class="formulario-pedido__error" id="error-pago"></span>
+                </section>
+
+                <section class="formulario-pedido__grupo">
+                    <nav class="formulario-pedido__leyenda">Confirmación</nav>
+                    <nav class="formulario-pedido__opcion">
+                        <input type="checkbox" id="confirmar-datos" name="confirmar-datos">
+                        Confirmo que los datos proporcionados son correctos.
+                    </nav>
+                    <span class="formulario-pedido__error" id="error-confirmar-datos"></span>
+
+                    <nav class="formulario-pedido__opcion">
+                        <input type="checkbox" id="aceptar-terminos" name="aceptar-terminos">
+                        Acepto los términos y condiciones.
+                    </nav>
+                    <span class="formulario-pedido__error" id="error-aceptar-terminos"></span>
+                </section>
+
+                <p class="formulario-pedido__exito" id="mensaje-exito"></p>
+
+                <div class="formulario-pedido__botones">
+                    <button type="button" class="carrito-boton carrito-boton--vaciar" id="cancelar-pedido">Cancelar</button>
+                    <button type="submit" class="carrito-boton carrito-boton--pedido">Enviar pedido</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/nav.js"></script>
+    <script src="../js/carrito.js"></script>
+</body>
+
+</html>
