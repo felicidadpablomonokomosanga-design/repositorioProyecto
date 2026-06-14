@@ -1,3 +1,4 @@
+
 // Guardamos el carrito en el navegador para que no se pierda al cambiar de pagina
 const CLAVE_CARRITO = "carrito_azucar_sonrisas";
 
@@ -133,7 +134,6 @@ function actualizarTotalCarrito() {
 
     let totalFormateado = resultado.total.toLocaleString("es-ES");
     textoTotal.textContent = totalFormateado + " " + resultado.moneda;
-    //esta funcion mostrara avisos si en el carrito hay precios sin productos//
 
     if (avisoTotal) {
         if (resultado.productosConPrecio === 0) {
@@ -584,3 +584,4 @@ document.addEventListener("DOMContentLoaded", function () {
     mostrarPaginaCarrito();
     actualizarTotalCarrito();
 });
+

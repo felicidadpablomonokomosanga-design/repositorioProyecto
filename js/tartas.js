@@ -1,3 +1,4 @@
+
 document.addEventListener('DOMContentLoaded', function () {
 
     const cajaContenido = document.getElementById('contenido');
@@ -115,3 +116,4 @@ document.addEventListener('DOMContentLoaded', function () {
 
     xhr.send();
 });
+

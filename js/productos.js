@@ -1,3 +1,4 @@
+
 document.addEventListener('DOMContentLoaded', function(){
 
     const xhr = new XMLHttpRequest();//crear la peticion al servidor
@@ -47,3 +48,4 @@ document.addEventListener('DOMContentLoaded', function(){
 
     xhr.send();//enviar la peticion
 });
+

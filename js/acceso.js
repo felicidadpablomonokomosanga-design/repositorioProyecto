@@ -1,3 +1,4 @@
+
 // Usuario y clave de acceso (puedes cambiarlos aqui)
 const USUARIO_CORRECTO = "admin";
 const CLAVE_CORRECTA = "admin123";
@@ -72,3 +73,4 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 });
+
