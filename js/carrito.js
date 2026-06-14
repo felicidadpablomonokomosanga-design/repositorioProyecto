@@ -133,6 +133,7 @@ function actualizarTotalCarrito() {
 
     let totalFormateado = resultado.total.toLocaleString("es-ES");
     textoTotal.textContent = totalFormateado + " " + resultado.moneda;
+    //esta funcion mostrara avisos si en el carrito hay precios sin productos//
 
     if (avisoTotal) {
         if (resultado.productosConPrecio === 0) {
